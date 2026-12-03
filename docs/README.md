@@ -6,6 +6,7 @@
 | [industry_scope.md](industry_scope.md) | The Industry Scoping Document (ISD). The MUST and MUST NOT rules `ISD-*` and the scope of this release. |
 | [how_to_run_and_test.md](how_to_run_and_test.md) | Local run and the automated tests. Which test case each test covers. |
 | [deployment_guide.md](deployment_guide.md) | Manual deployment on a cloud VPS with Docker Compose and HTTPS. n8n set up and backups and updates. |
+| [why_n8n.md](why_n8n.md) | Why the project uses n8n for the sheet and the emails. How the outbox keeps events safe. |
 | [../n8n/README.md](../n8n/README.md) | The n8n workflows: import and credentials and the leads sheet columns. |
 
 The SRS and the ISD are copies. Their paths to other files (such as `projects/chat/...` or `build/...`) point into the internship workspace. In this repo the team guides sit in `references/`.
