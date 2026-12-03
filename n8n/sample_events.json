@@ -1,0 +1,97 @@
+{
+  "lead.updated": {
+    "event": "lead.updated",
+    "sheet_row": {
+      "Lead ID": "L-00001",
+      "Lead status": "Unconverted",
+      "Date": "21-09-2026 10:15",
+      "Customer name": "",
+      "Phone": "",
+      "Email": "",
+      "Material": "80 gsm bond paper",
+      "Colour mode": "Black and white",
+      "Pages": 48,
+      "Copies": 3,
+      "Estimate (LKR)": "720.00",
+      "Order number": "",
+      "File link": "",
+      "Order status": "",
+      "Converted at": ""
+    }
+  },
+  "order.created": {
+    "event": "order.created",
+    "sheet_row": {
+      "Lead ID": "L-00001",
+      "Lead status": "Converted",
+      "Date": "21-09-2026 10:15",
+      "Customer name": "Test Customer",
+      "Phone": "0771234567",
+      "Email": "customer@example.lk",
+      "Material": "80 gsm bond paper",
+      "Colour mode": "Black and white",
+      "Pages": 48,
+      "Copies": 3,
+      "Estimate (LKR)": "720.00",
+      "Order number": "CP-2026-0001",
+      "File link": "https://print.example.lk/api/files/1/download?expires=0&sig=sample",
+      "Order status": "Received",
+      "Converted at": "21-09-2026 10:20"
+    },
+    "order": {
+      "order_no": "CP-2026-0001",
+      "status": "Received",
+      "customer_name": "Test Customer",
+      "phone": "0771234567",
+      "email": "customer@example.lk",
+      "material": "80 gsm bond paper",
+      "paper_size": "A4",
+      "colour_mode": "Black and white",
+      "sides": "Single-sided",
+      "binding": "No binding",
+      "pages": 48,
+      "copies": 3,
+      "estimate_lkr": "720.00",
+      "delivery_type": "pickup",
+      "address": "",
+      "required_date": "",
+      "created_at": "21-09-2026 10:20",
+      "payment": "Pay at pickup or by bank transfer."
+    },
+    "files": [
+      {
+        "file_name": "thesis.pdf",
+        "page_count": 48,
+        "page_range": "all",
+        "link": "https://print.example.lk/api/files/1/download?expires=0&sig=sample"
+      }
+    ],
+    "rule_flags": [],
+    "team_email": "printing@example.lk"
+  },
+  "order.status_changed": {
+    "event": "order.status_changed",
+    "sheet_row": {
+      "Lead ID": "L-00001",
+      "Lead status": "Converted",
+      "Date": "21-09-2026 10:15",
+      "Customer name": "Test Customer",
+      "Phone": "0771234567",
+      "Email": "customer@example.lk",
+      "Material": "80 gsm bond paper",
+      "Colour mode": "Black and white",
+      "Pages": 48,
+      "Copies": 3,
+      "Estimate (LKR)": "720.00",
+      "Order number": "CP-2026-0001",
+      "File link": "https://print.example.lk/api/files/1/download?expires=0&sig=sample",
+      "Order status": "Ready",
+      "Converted at": "21-09-2026 10:20"
+    },
+    "order_no": "CP-2026-0001",
+    "status": "Ready",
+    "customer_name": "Test Customer",
+    "email": "customer@example.lk",
+    "delivery_type": "pickup"
+  }
+}

@@ -1,0 +1,57 @@
+# One ignore file for the whole repo (backend/ and web/). Do not add
+# .gitignore files inside folders.
+
+# ---------- Secrets ----------
+.env
+.env.*
+!sample.env
+*.pem
+*.key
+*.p12
+
+# ---------- Customer data (ISD-007 and ISD-025) ----------
+# Database dumps and uploaded print files from scripts/backup.sh and local runs
+backups/
+uploads/
+*.sql
+*.sql.gz
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+# Real price lists and leads sheet exports stay with the printing team
+price_lists/
+leads_export*
+
+# ---------- Python (backend/) ----------
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- Web (web/) ----------
+node_modules/
+web/.next/
+web/out/
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
+# ---------- Logs ----------
+logs/
+*.log
+
+# ---------- Editors and OS ----------
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json

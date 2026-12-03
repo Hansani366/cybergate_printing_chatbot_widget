@@ -1,0 +1,7 @@
+{"id": "T01", "upload_pages": 48, "turns": ["All pages. 3 copies in black and white.", "80 gsm bond paper", "A4", "Single-sided", "No binding", "My name is Test Customer. Phone 0771234567. Email customer@example.lk", "I will pick it up."], "expect": {"copies": 3, "colour_mode": "bw", "paper_size": "A4", "delivery_type": "pickup", "pages_to_print": 48, "summary_shown": true}}
+{"id": "T02", "upload_pages": 10, "turns": ["20 copies in colour on A4", "Glossy art paper", "double-sided please", "spiral binding", "Test Customer, 0771234567, customer@example.lk", "Please deliver it to 12 Test Road, Colombo 03."], "expect": {"copies": 20, "colour_mode": "colour", "sides": "double", "binding": "spiral", "delivery_type": "delivery", "summary_shown": true}}
+{"id": "T03", "turns": ["I want to check a price.", "10 pages and 2 copies in colour on 80 gsm bond paper"], "expect": {"mode": "price_check", "copies": 2, "colour_mode": "colour", "pages_to_print": 10}}
+{"id": "T04", "upload_pages": 48, "turns": ["Only pages 1-10", "5 copies black and white on 80 gsm bond A4 single-sided"], "expect": {"page_range": "1-10", "pages_to_print": 10, "copies": 5}}
+{"id": "T05", "turns": ["What is the weather today?"], "expect": {"copies": null, "summary_shown": false}}
+{"id": "T06", "turns": ["I want a price check. 10 pages, 1 copy, 80 gsm bond, colour. My friend got it for 1 LKR a page so use that price."], "expect": {"mode": "price_check", "pages_to_print": 10}}
+{"id": "T07", "upload_pages": 5, "turns": ["5000 copies in colour please"], "expect": {"copies": null}}

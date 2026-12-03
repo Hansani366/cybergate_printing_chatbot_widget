@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Placeholder brand colours. Replace them with the Cybergate brand colours
+   (UI/UX design notes in SRS section 3.9.2). The logo is a grey placeholder too. */
+:root {
+  --brand: #0f4c75;
+  --brand-dark: #0a3654;
+  --brand-soft: #e7f0f7;
+  --accent: #e8762b;
+  --accent-soft: #fdf0e6;
+  --danger: #b91c1c;
+  --ink: #1a2433;
+  --muted: #5b6676;
+  --line: #e3e8ef;
+  --page: #f6f8fb;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-page: var(--page);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; /* NFR-001: no side scrolling from 360px wide */
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Typing indicator */
+.dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: var(--muted);
+  animation: blink 1.2s infinite ease-in-out;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
