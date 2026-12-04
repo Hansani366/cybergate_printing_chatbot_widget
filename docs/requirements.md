@@ -140,7 +140,7 @@ Today a print order needs many emails or calls. Customers forget to say the pape
 | ID | Document |
 | --- | --- |
 | REF-01 | ISO/IEC/IEEE 29148:2018. Requirements engineering. |
-| REF-02 | ISO/IEC 25010. Software product quality model. |
+| REF-02 | ISO/IEC 25010:2023. Product quality model. |
 | REF-03 | IEEE 730. Software quality assurance processes. |
 | REF-04 | ISO/IEC/IEEE 29119-3. Test documentation. |
 | REF-05 | Cybergate best practices (`guidelines/cybergate_best_practices.md`). Git branch and tag names. |
@@ -325,7 +325,7 @@ The leads sheet is one tab in a Google Sheet. Each row is one lead. The "Lead st
 
 ### 3.3 Usability Requirements
 
-| ID | Area (ISO/IEC 25010) | Requirement |
+| ID | Area (ISO/IEC 25010:2023) | Requirement |
 | --- | --- | --- |
 | NFR-001 | Interaction capability | The widget and the order page shall work without side scrolling on screens from 360px wide. |
 | NFR-002 | Interaction capability | In UAT a new customer shall place a 10-page order within 3 minutes without help. |
@@ -334,7 +334,7 @@ The leads sheet is one tab in a Google Sheet. Each row is one lead. The "Lead st
 
 ### 3.4 Performance Requirements
 
-| ID | Area (ISO/IEC 25010) | Requirement |
+| ID | Area (ISO/IEC 25010:2023) | Requirement |
 | --- | --- | --- |
 | NFR-005 | Performance efficiency | For 95% of messages the first words of a reply shall appear within 3 seconds. |
 | NFR-006 | Performance efficiency | The widget script shall be smaller than 100 KB. It shall not slow down the website page load by more than 0.5 seconds. |
@@ -371,7 +371,7 @@ The system uses one PostgreSQL database.
 ### 3.7 Standards Compliance
 
 - This document follows ISO/IEC/IEEE 29148:2018 (REF-01).
-- Quality requirements use the ISO/IEC 25010 areas (REF-02).
+- Quality requirements use the quality characteristics of ISO/IEC 25010:2023 (REF-02). Availability is part of Reliability. Confidentiality is part of Security. Flexibility was called Portability in the 2011 version.
 - The QA plan follows IEEE 730 (REF-03). The test report follows ISO/IEC/IEEE 29119-3 (REF-04).
 - Git branches and tags follow the Cybergate naming rules (REF-05).
 - The release follows the Cybergate release readiness guide (REF-06).
@@ -392,8 +392,10 @@ The system uses one PostgreSQL database.
 | NFR-019 | Security | Server logs shall not contain phone numbers or email addresses. |
 | NFR-020 | Maintainability | The admin shall be able to change materials and prices without a code change. |
 | NFR-020A | Maintainability | Only the n8n workflow shall write to the leads sheet. The chatbot backend shall not call Google Sheets directly. So a move to a CRM or an order management system shall change only the n8n workflow. |
-| NFR-021 | Portability | The full system shall start on a new Linux server with one Docker Compose command. |
-| NFR-022 | Portability | The widget shall work on the latest Chrome and Safari and Edge on a laptop. It shall also work on Chrome on Android and Safari on iPhone. |
+| NFR-021 | Flexibility | The full system shall start on a new Linux server with one Docker Compose command. |
+| NFR-022 | Flexibility | The widget shall work on the latest Chrome and Safari and Edge on a laptop. It shall also work on Chrome on Android and Safari on iPhone. |
+| NFR-023 | Compatibility | The widget shall load the chat in an iframe. So the website CSS and scripts cannot break the chat and the chat cannot break the website. |
+| NFR-024 | Compatibility | Order and price check events shall go to n8n as JSON through a webhook with a shared secret. A CRM shall be able to replace the Google Sheet later with no change to the backend. |
 
 ### 3.9 Supporting Information
 
@@ -759,6 +761,8 @@ Source codes:
 | NFR-020A | MTG | Inspection | Read the backend code. Only n8n has the Google Sheets credential. |
 | NFR-021 | MTG | Demonstration | Start the system on a fresh test server |
 | NFR-022 | MTG | Test | TC-037 |
+| NFR-023 | MTG | Demonstration | Add the widget to a test page of the website |
+| NFR-024 | MTG | Test | Send a test order and check the n8n execution |
 
 ### Appendix D: Project Plan
 
