@@ -80,7 +80,7 @@ uv run python ../scripts/run_chat_test_set.py ../samples/chat_test_set_sample.js
 
 | Test case | How |
 | --- | --- |
-| TC-001 | Manual. Open `/widget-test.html`. The round button shows at the bottom right. |
+| TC-001 | Manual. Open `/widget-test.html`. The round button shows at the bottom right. The page has style rules for every button and icon and iframe. The widget button must still be round and blue with a white icon (NFR-023). |
 | TC-002 | Auto: `test_greeting_has_three_buttons`. Manual: click the button. |
 | TC-003 | Auto: `test_chat_survives_close_and_reopen`. Manual: close and open the popup. Reload the page. |
 | TC-004 | Manual. Open `/`. |
@@ -114,7 +114,7 @@ uv run python ../scripts/run_chat_test_set.py ../samples/chat_test_set_sample.js
 | TC-031 | Auto: `test_llm_failure_offers_the_form_and_the_form_places_an_order`. Manual: set a wrong `GOOGLE_API_KEY`. |
 | TC-032 | Chat test set (section 4) |
 | TC-033 | Chat test set (section 4) |
-| TC-034 | Manual. `widget.js` is about 3 KB. Measure the test page load time with and without the script tag. |
+| TC-034 | Manual. `widget.js` is about 4 KB. Measure the test page load time with and without the script tag. |
 | TC-035 | Auto: `test_signed_link_expires` |
 | TC-036 | Auto: `test_message_rate_limit` |
 | TC-037 | Manual on the browsers of NFR-022 at 360px wide |

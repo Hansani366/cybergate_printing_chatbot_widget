@@ -10,7 +10,7 @@
 | Planned period | Week 16 to Week 18 (14-09-2026 to 04-10-2026) |
 | Channel | Website chat widget and a full order page (not WhatsApp) |
 | Standard | ISO/IEC/IEEE 29148:2018 |
-| Status | Version 1.4 (waiting for review) |
+| Status | Version 1.5 (waiting for review) |
 
 ### Version history
 
@@ -21,6 +21,7 @@
 | 1.2 | 21-11-2026 | Added the price check feature (section 3.2.9). Customers can check the cost before they place an order. |
 | 1.3 | 21-11-2026 | Changed the order register to a leads sheet. Price checks are recorded as unconverted leads. Orders are recorded as converted leads (section 3.2.10). |
 | 1.4 | 21-11-2026 | Added the Industry Scoping Document as REF-11. |
+| 1.5 | 04-12-2026 | NFR-023 now also puts the widget button and the chat frame inside a Shadow DOM. Website styles had changed their look. |
 
 ## 1. Introduction
 
@@ -394,7 +395,7 @@ The system uses one PostgreSQL database.
 | NFR-020A | Maintainability | Only the n8n workflow shall write to the leads sheet. The chatbot backend shall not call Google Sheets directly. So a move to a CRM or an order management system shall change only the n8n workflow. |
 | NFR-021 | Flexibility | The full system shall start on a new Linux server with one Docker Compose command. |
 | NFR-022 | Flexibility | The widget shall work on the latest Chrome and Safari and Edge on a laptop. It shall also work on Chrome on Android and Safari on iPhone. |
-| NFR-023 | Compatibility | The widget shall load the chat in an iframe. So the website CSS and scripts cannot break the chat and the chat cannot break the website. |
+| NFR-023 | Compatibility | The widget shall load the chat in an iframe. So the website CSS and scripts cannot break the chat and the chat cannot break the website. The widget button and the chat frame shall sit inside a Shadow DOM. So the website CSS cannot change their look. |
 | NFR-024 | Compatibility | Order and price check events shall go to n8n as JSON through a webhook with a shared secret. A CRM shall be able to replace the Google Sheet later with no change to the backend. |
 | NFR-025 | Flexibility | The n8n workflow shall export as one JSON file with its Error Trigger branch. The file shall import into another self-hosted n8n server. |
 
@@ -478,7 +479,7 @@ The team will confirm the final stack in the system design stage. This is the fi
 
 | Layer | Proposed tool | Reason |
 | --- | --- | --- |
-| Chat widget | A small plain JavaScript file (`widget.js`) that opens the React chat page in an iframe | One script tag on any website page. The website CSS cannot break the chat. |
+| Chat widget | A small plain JavaScript file (`widget.js`) that opens the React chat page in an iframe. The button and the frame sit inside a Shadow DOM. | One script tag on any website page. The website CSS cannot break the chat or the button. |
 | Order page and admin pages | React with Vite | The team used it for the SLT web app |
 | Backend API | Python with FastAPI | Good LLM and file libraries |
 | Agent logic | LangGraph with function tools | Clear steps and a saved order state |

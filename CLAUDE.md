@@ -60,7 +60,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db   # only
 ### Web (`web/src/`)
 
 - `components/ChatPanel.tsx` is the chat of both `/` (full order page) and `/embed` (inside the widget iframe). It keeps the token in localStorage (`lib/chat.ts`), so closing the widget keeps the chat.
-- `public/widget.js` is plain JavaScript with no build step. It adds the round button and loads `/embed` in an iframe. Keep it small (NFR-006: under 100 KB). `/embed` may be framed only by `WIDGET_ALLOWED_ORIGINS` (`web/nginx.conf.template`, filled in when the web container starts). Every other page sends `X-Frame-Options: DENY`.
+- `public/widget.js` is plain JavaScript with no build step. It adds the round button and loads `/embed` in an iframe. Both live in the shadow root of one host element (`#cybergate-printing-chat`, `:host{all:initial}`), so website CSS cannot restyle them; keep all widget CSS inside that shadow root, never in `document.head`. `widget-test.html` has hostile `button`/`svg`/`iframe`/`div` rules on purpose to show this. Keep it small (NFR-006: under 100 KB). `/embed` may be framed only by `WIDGET_ALLOWED_ORIGINS` (`web/nginx.conf.template`, filled in when the web container starts). Every other page sends `X-Frame-Options: DENY`.
 - `components/Cards.tsx` draws the cards. Only the newest agent message has working buttons.
 - `components/FallbackForm.tsx` posts to `/api/chat/form-order`: first without `confirm` for the estimate, then with `confirm: true`.
 - `App.tsx` holds the routes. Admin pages are in `pages/admin/` and share `AdminShell` through a layout route. `lib/admin.ts` sends a 401 to `/admin/login`.
