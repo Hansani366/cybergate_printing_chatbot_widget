@@ -475,8 +475,8 @@ The team will confirm the final stack in the system design stage. This is the fi
 
 | Layer | Proposed tool | Reason |
 | --- | --- | --- |
-| Chat widget | React built into one JavaScript file | One script tag on any website page |
-| Order page and admin pages | React with Next.js | The team used it for the SLT web app |
+| Chat widget | A small plain JavaScript file (`widget.js`) that opens the React chat page in an iframe | One script tag on any website page. The website CSS cannot break the chat. |
+| Order page and admin pages | React with Vite | The team used it for the SLT web app |
 | Backend API | Python with FastAPI | Good LLM and file libraries |
 | Agent logic | LangGraph with function tools | Clear steps and a saved order state |
 | LLM | Gemini Flash | Good tool calling at a low price |

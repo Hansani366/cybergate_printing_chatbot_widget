@@ -38,7 +38,7 @@ The chatbot does not scrape any website and has no knowledge base.
 Website ──<script src=".../widget.js">──> round button ──> iframe /embed
                                                                 │
 Browser ──HTTPS──> host Nginx ──> nginx container ──/api──> API (FastAPI + LangGraph) ──> PostgreSQL
-                                         └──── / ────> web (Next.js)          │   └──> Gemini API
+                                         └──── / ────> web (React)            │   └──> Gemini API
                                                                               └──outbox──> n8n webhook
                                                                                    ├──> Gemini (AI check)
                                                                                    ├──> Google Sheets (leads)
@@ -59,7 +59,7 @@ A price check works the same way without a file or contact details. It is record
 | Folder | What it is |
 | --- | --- |
 | `backend/` | FastAPI and SQLAlchemy and the LangGraph agent. Python 3.12 with uv. |
-| `web/` | Next.js 16 and React 19 and Tailwind CSS 4. The widget script is `web/public/widget.js`. |
+| `web/` | React 19 with Vite and React Router and Tailwind CSS 4. The widget script is `web/public/widget.js`. |
 | `n8n/` | The n8n workflows and sample events |
 | `nginx/` | The Nginx config inside Docker Compose. It turns off buffering for the reply stream. |
 | `scripts/` | The daily backup and the chat test set runner |

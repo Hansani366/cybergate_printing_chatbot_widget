@@ -1,5 +1,3 @@
-"use client";
-
 // Staff accounts (FR-056). Admin only.
 
 import { useCallback, useEffect, useState } from "react";

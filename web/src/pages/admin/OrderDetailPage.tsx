@@ -1,9 +1,6 @@
-"use client";
-
 // Order details with the files and the status change and the chat (FR-052 and FR-053 and FR-058).
 
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import { json, type OrderDetail } from "@/lib/api";
 import { adminApi } from "@/lib/admin";
@@ -12,7 +9,7 @@ import { StatusBadge } from "@/components/Cards";
 import { Card, ErrorNote, Lkr, btn, input } from "@/components/ui";
 
 export default function OrderDetailPage() {
-  const { id } = useParams<{ id: string }>();
+  const { id = "" } = useParams();
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +55,7 @@ export default function OrderDetailPage() {
 
   return (
     <>
-      <Link href="/admin" className="text-sm text-brand underline">
+      <Link to="/admin" className="text-sm text-brand underline">
         Back to orders
       </Link>
       <div className="my-3 flex flex-wrap items-center gap-3">

@@ -45,7 +45,7 @@ SQLite also works for a quick try: `DATABASE_URL=sqlite:///./local.db`.
 
 Notes:
 
-- `npm run dev` reads `API_URL` when it starts. `npm run build` fixes it at build time. In Docker, Nginx sends `/api` to the API. So `API_URL` is not used there.
+- `npm run dev` reads `API_URL` when it starts (`web/vite.config.ts`). The built app does not use it. In Docker, Nginx sends `/api` to the API. So `API_URL` is not used there.
 - Without LibreOffice set `DOCX_CONVERTER=metadata`. The page count then comes from the count that Word saved in the file.
 - Without `N8N_WEBHOOK_URL` the events wait in the `outbox` table. Send them later with `uv run python -m printing_api send-outbox`.
 

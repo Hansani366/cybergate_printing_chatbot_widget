@@ -1,5 +1,3 @@
-"use client";
-
 // Materials and prices (FR-054 and FR-055) and the extras (FR-037). Admin only.
 // A change here is used by the next chat message. No code change is needed (NFR-020).
 

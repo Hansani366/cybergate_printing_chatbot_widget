@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { api, json } from "@/lib/api";
 import { messageOf } from "@/lib/chat";
@@ -26,7 +24,6 @@ export default function LoginPage() {
     try {
       await api("/api/auth/login", json("POST", { email, password }));
       // A full page load clears the data held in memory.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/admin");
     } catch (err) {
       setError(messageOf(err));

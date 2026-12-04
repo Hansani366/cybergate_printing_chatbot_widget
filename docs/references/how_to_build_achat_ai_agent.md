@@ -68,7 +68,7 @@ Do this before you write any code.
 | Vector search | pgvector in PostgreSQL | Open source. One database for app data and vectors. |
 | Tools | MCP server built with FastMCP and `langchain-mcp-adapters` | Open source. Tools live outside the agent code. |
 | Backend API | FastAPI | Async Python with streaming responses |
-| Frontend | Next.js (React) | Fast to build responsive pages |
+| Frontend | React with Vite | Fast to build responsive pages |
 | Human inbox | Chatwoot (optional) | Human handoff and a WhatsApp inbox |
 | Containers | Docker and Docker Compose | The same setup runs on a laptop and on the server |
 | CI/CD | GitLab CI and the GitLab Container Registry | Builds and deploys on every release tag |
@@ -92,7 +92,7 @@ chat-agent/
 ├── company_mcp/
 │   ├── server.py          # save_customer_note and send_follow_up_email
 │   └── Dockerfile
-├── web/                   # Next.js frontend
+├── web/                   # React frontend (Vite)
 ├── tests/
 │   └── golden_questions.yaml
 ├── nginx/
@@ -941,7 +941,7 @@ EXPOSE 8000
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-Build the Next.js frontend with its own Dockerfile and the `standalone` output.
+Build the React frontend with its own Dockerfile. The first stage runs `npm run build`. The second stage copies the `dist` folder into an Nginx image.
 
 ### 9.2 docker-compose.yml
 

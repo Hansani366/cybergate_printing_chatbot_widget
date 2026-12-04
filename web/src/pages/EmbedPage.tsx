@@ -1,5 +1,3 @@
-"use client";
-
 // The chat inside the widget iframe. public/widget.js loads this page.
 // The close button asks the parent page to close the popup. The chat stays (FR-004).
 

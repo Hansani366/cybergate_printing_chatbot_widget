@@ -1,8 +1,6 @@
-"use client";
-
 // Orders with the newest first (FR-051). Filters by status and date (FR-057).
 
-import Link from "next/link";
+import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import type { OrderRow } from "@/lib/api";
 import { adminApi } from "@/lib/admin";
@@ -64,7 +62,7 @@ export default function OrdersPage() {
             {rows?.map((o) => (
               <tr key={o.id} className="border-t border-line hover:bg-page">
                 <td className="px-3 py-2 font-semibold">
-                  <Link href={`/admin/orders/${o.id}`} className="text-brand underline">
+                  <Link to={`/admin/orders/${o.id}`} className="text-brand underline">
                     {o.order_no}
                   </Link>
                   {o.source === "form" && <span className="ml-1 text-xs text-muted">(form)</span>}

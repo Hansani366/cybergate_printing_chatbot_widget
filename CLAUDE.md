@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The Cybergate Printing Order Chatbot: a website chat widget and a full order page with a chat AI agent. Customers check a price or place a printing order or check an order status. An n8n workflow records leads and orders in a Google Sheet and sends the emails. It is a first release and not a POC (weeks 16-18 of the internship). It implements `docs/requirements.md` (the SRS with the IDs `FR-*` and `NFR-*` and `TC-*`). `docs/industry_scope.md` (the ISD with the IDs `ISD-*`) comes first: **read it before you plan or change anything.** If a request breaks a MUST NOT rule then stop and tell the developer. Build only the ISD "Build" group. Ask before you add anything from the "Skip" group (CRM, Sinhala and Tamil replies, delivery tracking). Never add card payments (ISD-022). List the ISD rules each change touches in the commit message. `docs/README.md` lists every document and the known differences between the SRS and the code.
 
-One repo has three parts. `backend/` is FastAPI + SQLAlchemy + LangGraph + Gemini on Python 3.12 with uv. `web/` is Next.js 16 + React 19 + Tailwind 4. `n8n/` holds the workflow exports. One `.env` at the repo root (copy `sample.env`).
+One repo has three parts. `backend/` is FastAPI + SQLAlchemy + LangGraph + Gemini on Python 3.12 with uv. `web/` is React 19 + Vite + React Router + Tailwind 4. It is a single page app with no server code. `n8n/` holds the workflow exports. One `.env` at the repo root (copy `sample.env`).
 
 ## Commands
 
@@ -60,12 +60,12 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db   # only
 ### Web (`web/src/`)
 
 - `components/ChatPanel.tsx` is the chat of both `/` (full order page) and `/embed` (inside the widget iframe). It keeps the token in localStorage (`lib/chat.ts`), so closing the widget keeps the chat.
-- `public/widget.js` is plain JavaScript with no build step. It adds the round button and loads `/embed` in an iframe. Keep it small (NFR-006: under 100 KB). `/embed` may be framed only by `WIDGET_ALLOWED_ORIGINS` (`next.config.ts`). Every other page sends `X-Frame-Options: DENY`.
+- `public/widget.js` is plain JavaScript with no build step. It adds the round button and loads `/embed` in an iframe. Keep it small (NFR-006: under 100 KB). `/embed` may be framed only by `WIDGET_ALLOWED_ORIGINS` (`web/nginx.conf.template`, filled in when the web container starts). Every other page sends `X-Frame-Options: DENY`.
 - `components/Cards.tsx` draws the cards. Only the newest agent message has working buttons.
 - `components/FallbackForm.tsx` posts to `/api/chat/form-order`: first without `confirm` for the estimate, then with `confirm: true`.
-- Admin pages are under `app/admin/(panel)/`. `lib/admin.ts` sends a 401 to `/admin/login`.
-- Every screen must work at 360px with no side scroll (NFR-001). Colours are CSS variables in `app/globals.css`. They and the grey "Logo" box are placeholders until the Cybergate brand files arrive.
-- Next.js 16 differs from older versions. Read `web/node_modules/next/dist/docs/` before using a Next.js API you are not sure of (see `web/AGENTS.md`).
+- `App.tsx` holds the routes. Admin pages are in `pages/admin/` and share `AdminShell` through a layout route. `lib/admin.ts` sends a 401 to `/admin/login`.
+- Every screen must work at 360px with no side scroll (NFR-001). Colours are CSS variables in `src/globals.css`. They and the grey "Logo" box are placeholders until the Cybergate brand files arrive.
+- The project requirement is React (not Next.js). Do not add server rendering or a Node server. Check the web app with `npm run lint` and `npm run build` (`tsc` then `vite build`).
 
 ### n8n (`n8n/`)
 
