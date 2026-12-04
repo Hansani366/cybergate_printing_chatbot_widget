@@ -7,6 +7,14 @@
     <style>
       body { font-family: system-ui, sans-serif; margin: 0; padding: 32px; line-height: 1.6; color: #1a2433; }
       main { max-width: 720px; margin: 0 auto; }
+
+      /* Rules that real websites often have. Before the Shadow DOM they changed the
+         widget: a square red button, a hidden icon and a thick frame on the chat.
+         Now the widget looks the same with or without them. */
+      button { background: #c0392b !important; border-radius: 0 !important; padding: 12px 24px; font-size: 20px; }
+      svg { display: none; }
+      iframe { border: 6px solid #c0392b !important; }
+      div { box-sizing: content-box; padding: 4px; }
     </style>
   </head>
   <body>
@@ -15,6 +23,8 @@
       <p>This page stands in for a page of the company website. It loads the chat widget with one script tag (TC-001).</p>
       <p>Click the round button at the bottom right corner. Close the chat and open it again. The chat is still there (TC-003).</p>
       <p>Make the window narrower than 480px. The chat then fills the screen (TC-005).</p>
+      <p>This page has style rules for every button and icon and iframe. The widget must still show a round blue button with a white icon. Its chat frame has no red border.</p>
+      <p><button type="button">A website button</button> (this one turns red on purpose)</p>
     </main>
     <script src="/widget.js" async></script>
   </body>
