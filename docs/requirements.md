@@ -10,7 +10,7 @@
 | Planned period | Week 16 to Week 18 (14-09-2026 to 04-10-2026) |
 | Channel | Website chat widget and a full order page (not WhatsApp) |
 | Standard | ISO/IEC/IEEE 29148:2018 |
-| Status | Version 1.6 (waiting for review) |
+| Status | Version 1.7 (waiting for review) |
 
 ### Version history
 
@@ -23,6 +23,7 @@
 | 1.4 | 21-11-2026 | Added the Industry Scoping Document as REF-11. |
 | 1.5 | 04-12-2026 | NFR-023 now also puts the widget button and the chat frame inside a Shadow DOM. Website styles had changed their look. |
 | 1.6 | 04-12-2026 | FR-019 and sections 3.9.4 and 3.9.5 now say that only the "Confirm order" button creates an order. The agent has no `create_order` tool. The tool list now has the seven tools of the code. |
+| 1.7 | 04-12-2026 | Section 4.2: the test plan follows ISO/IEC/IEEE 29119-3 and not IEEE 730. IEEE 730 is for the QA plan. |
 
 ## 1. Introduction
 
@@ -563,7 +564,7 @@ Developer testing:
 
 QA:
 
-- Write a test plan that follows IEEE 730 (REF-03).
+- Write a test plan that follows ISO/IEC/IEEE 29119-3 (REF-04). IEEE 730 (REF-03) is for the QA plan and not for the test plan.
 - Build a test set of 30 chats from the common order types of the printing team.
 - Prepare test files: a 1-page PDF and a 48-page PDF and a 20 MB PDF and a DOCX file and a JPG. Add a renamed EXE file for the security test.
 - Run every test case in section 4.3.
