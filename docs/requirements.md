@@ -258,7 +258,7 @@ Priority uses these keywords:
 | FR-041 | The n8n workflow shall email the printing team with the order details and a file download link. | Must |
 | FR-042 | The n8n workflow shall email the customer an order confirmation with the order number. | Must |
 | FR-043 | An AI node in the workflow shall check each order for unusual values. An example is 500 copies of a 300-page document. It shall add a warning to the team email. | Must |
-| FR-044 | When the workflow fails an n8n error workflow shall email the Tech Lead. | Must |
+| FR-044 | When a node of the workflow fails an Error Trigger branch in the same workflow shall email the Tech Lead. The workflow is set as its own error workflow. | Must |
 | FR-045 | The backend should retry the webhook three times when n8n does not reply. | Should |
 | FR-046 | The AI node should write a one-line job summary for the printing team. | Should |
 
@@ -396,6 +396,7 @@ The system uses one PostgreSQL database.
 | NFR-022 | Flexibility | The widget shall work on the latest Chrome and Safari and Edge on a laptop. It shall also work on Chrome on Android and Safari on iPhone. |
 | NFR-023 | Compatibility | The widget shall load the chat in an iframe. So the website CSS and scripts cannot break the chat and the chat cannot break the website. |
 | NFR-024 | Compatibility | Order and price check events shall go to n8n as JSON through a webhook with a shared secret. A CRM shall be able to replace the Google Sheet later with no change to the backend. |
+| NFR-025 | Flexibility | The n8n workflow shall export as one JSON file with its Error Trigger branch. The file shall import into another self-hosted n8n server. |
 
 ### 3.9 Supporting Information
 
@@ -592,7 +593,7 @@ QA:
 | TC-021 | Check the team inbox and the customer inbox after TC-020 | Both emails arrive within 1 minute. The file link works. |
 | TC-022 | Confirm an order for 500 copies of a 300-page document | The team email has an AI warning. |
 | TC-023 | Turn off n8n and confirm an order | The order is saved. It reaches n8n after n8n starts again. |
-| TC-024 | Break the Google Sheets credential and confirm an order | The error workflow emails the Tech Lead. |
+| TC-024 | Break the Google Sheets credential and confirm an order | The Error Trigger branch emails the Tech Lead. |
 | TC-025 | Check a status with a valid order number and phone number | The status shows. |
 | TC-026 | Check a status with a wrong phone number | No order details show. |
 | TC-027 | Change an order status to Ready | The customer gets an email. |
@@ -763,6 +764,7 @@ Source codes:
 | NFR-022 | MTG | Test | TC-037 |
 | NFR-023 | MTG | Demonstration | Add the widget to a test page of the website |
 | NFR-024 | MTG | Test | Send a test order and check the n8n execution |
+| NFR-025 | MTG | Demonstration | Import the JSON into a test n8n server |
 
 ### Appendix D: Project Plan
 
@@ -780,7 +782,7 @@ The project follows the seven SDLC stages. Weeks 16-18 have no weekday public ho
 | 17 | Monday | 21-09-2026 | 4. Development | Backend set up. Upload API with page count. Price table and estimate function for orders and price checks. |
 | 17 | Tuesday | 22-09-2026 | 4. Development | LangGraph order agent with Gemini and the function tools. |
 | 17 | Wednesday | 23-09-2026 | 4. Development | Chat widget and the embed script. Order page with the price calculator. Admin pages. |
-| 17 | Thursday | 24-09-2026 | 4. Development | n8n lead and order recording workflow with the AI check and Google Sheets and Gmail. Error workflow. |
+| 17 | Thursday | 24-09-2026 | 4. Development | n8n lead and order recording workflow with the AI check and Google Sheets and Gmail. An Error Trigger branch in the same workflow. |
 | 17 | Friday | 25-09-2026 | 5. Developer testing | Unit tests. Postman tests. n8n tests with pinned data. Fix bugs from Docker logs. |
 | 18 | Monday | 28-09-2026 | 6. QA | Test plan and test cases. Prepare test files and the 30-chat test set. |
 | 18 | Tuesday | 29-09-2026 | 6. QA | Run the functional and security test cases. Log bugs in GitLab. |

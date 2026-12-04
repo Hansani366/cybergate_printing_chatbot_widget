@@ -419,6 +419,41 @@
         }
       },
       "webhookId": ""
+    },
+    {
+      "parameters": {},
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "techlead@example.lk",
+        "subject": "=n8n failed: {{ $json.workflow.name }}",
+        "emailType": "html",
+        "message": "=<p>The workflow <b>{{ $json.workflow.name }}</b> failed.</p><p>Node: {{ $json.execution.lastNodeExecuted }}<br>Error: {{ $json.execution.error.message }}</p><p><a href=\"{{ $json.execution.url }}\">Open the execution</a></p><p>The order is safe in PostgreSQL. Fix the node and retry the execution from n8n.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Email Tech Lead",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        340,
+        900
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail (printing team)"
+        }
+      },
+      "webhookId": ""
     }
   ],
   "connections": {
@@ -567,6 +602,17 @@
           }
         ],
         []
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Email Tech Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
