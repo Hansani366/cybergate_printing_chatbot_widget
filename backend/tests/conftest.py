@@ -24,19 +24,20 @@ os.environ.update(
     APP_URL="https://print.example.lk",
 )
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from langchain_core.language_models import BaseChatModel  # noqa: E402
-from langchain_core.messages import AIMessage, BaseMessage  # noqa: E402
-from langchain_core.outputs import ChatGeneration, ChatResult  # noqa: E402
-from pypdf import PdfWriter  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from pydantic import Field
+from pypdf import PdfWriter
 
-from printing_api import agent  # noqa: E402
-from printing_api.db import Base, SessionLocal, engine  # noqa: E402
-from printing_api.main import app  # noqa: E402
-from printing_api.models import Staff  # noqa: E402
-from printing_api.pricing import seed_samples  # noqa: E402
-from printing_api.security import hash_password, limiter  # noqa: E402
+from printing_api import agent
+from printing_api.db import Base, SessionLocal, engine
+from printing_api.main import app
+from printing_api.models import Staff
+from printing_api.pricing import seed_samples
+from printing_api.security import hash_password, limiter
 
 PASSWORD = "correct-horse-battery"
 
@@ -48,8 +49,8 @@ Step = AIMessage | Callable[[list[BaseMessage]], AIMessage]
 class ScriptModel(BaseChatModel):
     """Returns the next message of the script on each call. bind_tools returns itself."""
 
-    script: list = []
-    calls: list = []
+    script: list = Field(default_factory=list)
+    calls: list = Field(default_factory=list)
     error: bool = False
 
     @property
@@ -179,17 +180,17 @@ def login(client: TestClient, email: str, role: str = "staff") -> TestClient:
 
 
 # ---------- Order helpers ----------
-FULL_DETAILS = dict(
-    material_id=1,
-    paper_size="A4",
-    colour_mode="bw",
-    sides="single",
-    copies=3,
-    customer_name="Test Customer",
-    phone="0771234567",
-    email="customer@example.lk",
-    delivery_type="pickup",
-)
+FULL_DETAILS = {
+    "material_id": 1,
+    "paper_size": "A4",
+    "colour_mode": "bw",
+    "sides": "single",
+    "copies": 3,
+    "customer_name": "Test Customer",
+    "phone": "0771234567",
+    "email": "customer@example.lk",
+    "delivery_type": "pickup",
+}
 
 
 def place_order(customer: Customer, model: ScriptModel, pages: int = 10) -> dict:

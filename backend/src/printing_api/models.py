@@ -10,7 +10,7 @@ Added to the SRS tables:
 - outbox: events for n8n. They wait here when n8n is down (NFR-011).
 """
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 from sqlalchemy import (
@@ -37,12 +37,12 @@ Money = Numeric(12, 2)
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def aware(value: datetime) -> datetime:
     """SQLite gives back times without a zone. They are UTC. PostgreSQL keeps the zone."""
-    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
 
 
 class Chat(Base):
@@ -167,7 +167,7 @@ class Lead(Base):
     colour_mode: Mapped[str] = mapped_column(String(6), default="")
     pages: Mapped[int] = mapped_column(Integer, default=0)
     copies: Mapped[int] = mapped_column(Integer, default=0)
-    estimate_lkr: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))
+    estimate_lkr: Mapped[Decimal] = mapped_column(Money, default=Decimal(0))
     order_id: Mapped[int | None] = mapped_column(ForeignKey("orders.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     converted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

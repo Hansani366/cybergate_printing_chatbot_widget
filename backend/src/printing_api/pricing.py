@@ -95,7 +95,7 @@ def estimate(
                 "amount_lkr": money(amount),
             }
         )
-    total = page_total + sum((Decimal(e["amount_lkr"]) for e in extras), Decimal("0"))
+    total = page_total + sum((Decimal(e["amount_lkr"]) for e in extras), Decimal(0))
     return {
         "material_id": material.id,
         "material": material.name,

@@ -88,7 +88,8 @@ def main() -> None:
     parser.add_argument("--base", default="http://localhost:8000")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
-    cases = [json.loads(line) for line in open(args.file, encoding="utf-8") if line.strip()]
+    with open(args.file, encoding="utf-8") as f:
+        cases = [json.loads(line) for line in f if line.strip()]
     passed = 0
     all_times: list[float] = []
     with httpx.Client(base_url=args.base) as client:
