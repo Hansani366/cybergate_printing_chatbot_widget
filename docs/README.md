@@ -24,14 +24,18 @@ The SRS and the ISD are copies. Their paths to other files (such as `projects/ch
 | [references/Software_QA_Document_Guide.md](references/Software_QA_Document_Guide.md) | The QA plan and test report formats (REF-03 and REF-04). |
 | [references/agile_scrum_kanban_practices.md](references/agile_scrum_kanban_practices.md) | How the team works in one-week sprints. |
 
+## Now in the SRS (version 1.6)
+
+- **No `create_order` tool.** The agent cannot create an order. Only the "Confirm order" button on the summary card does (route `POST /api/chat/confirm`). So a prompt injection cannot place an order (FR-019 and ISD-021). The summary card has an id. Any change to a detail removes the card. So an old card cannot be confirmed (TC-009).
+- **Seven tools.** SRS section 3.9.4 lists all seven, including `save_order_details` and `offer_choices` and `show_order_summary`.
+
 ## Differences between the SRS and the code
 
 Add these to the next version of the SRS.
 
 **Design choices**
 
-- **No `create_order` tool.** The agent cannot create an order. Only the "Confirm order" button on the summary card does (route `POST /api/chat/confirm`). So a prompt injection cannot place an order (FR-019 and ISD-021). The summary card has an id. Any change to a detail removes the card. So an old card cannot be confirmed (TC-009).
-- **More tools.** `save_order_details` saves and checks each detail. `offer_choices` shows the answer buttons. `show_order_summary` shows the summary card. The code keeps the order state in `chats.draft`. The LLM sees it in the system prompt on every step.
+- **Order state.** The code keeps the order state in `chats.draft`. The LLM sees it in the system prompt on every step.
 - **Extra tables and columns.** `chats.token_hash` and `chats.draft` and `messages.cards` and `files.uploaded_at` and `files.deleted_at`. The `extras` table holds the double-sided and binding prices (FR-037). The `outbox` table holds n8n events while n8n is down (NFR-011). `orders` also keeps the size and binding and required date and the price breakdown.
 - **Order numbers.** `CP-<year>-<order id>` such as `CP-2026-0001`. The number does not start again at 0001 each year.
 - **Prices do not depend on the paper size.** The SRS price table has one price for each material and colour mode. Ask the printing team if A3 needs its own price (Appendix F).
