@@ -10,7 +10,7 @@
 | Planned period | Week 16 to Week 18 (14-09-2026 to 04-10-2026) |
 | Channel | Website chat widget and a full order page (not WhatsApp) |
 | Standard | ISO/IEC/IEEE 29148:2018 |
-| Status | Version 1.5 (waiting for review) |
+| Status | Version 1.6 (waiting for review) |
 
 ### Version history
 
@@ -22,6 +22,7 @@
 | 1.3 | 21-11-2026 | Changed the order register to a leads sheet. Price checks are recorded as unconverted leads. Orders are recorded as converted leads (section 3.2.10). |
 | 1.4 | 21-11-2026 | Added the Industry Scoping Document as REF-11. |
 | 1.5 | 04-12-2026 | NFR-023 now also puts the widget button and the chat frame inside a Shadow DOM. Website styles had changed their look. |
+| 1.6 | 04-12-2026 | FR-019 and sections 3.9.4 and 3.9.5 now say that only the "Confirm order" button creates an order. The agent has no `create_order` tool. The tool list now has the seven tools of the code. |
 
 ## 1. Introduction
 
@@ -218,7 +219,7 @@ Priority uses these keywords:
 | FR-016 | The agent shall accept order details in any order. For example "20 copies in colour" in one message. | Must |
 | FR-017 | The agent shall not create an order until all required details are collected. | Must |
 | FR-018 | Before it creates an order the agent shall show an order summary card with a "Confirm order" button. | Must |
-| FR-019 | The agent shall create the order only after the customer confirms the summary. | Must |
+| FR-019 | The backend shall create the order only when the customer clicks "Confirm order" on the summary card. The agent shall have no tool that creates an order. | Must |
 | FR-020 | The customer shall be able to change any detail before confirming. | Must |
 | FR-021 | The agent shall answer short questions about the materials and the price. It shall not answer questions outside printing orders. | Must |
 | FR-022 | The agent should ask for single-sided or double-sided printing. | Should |
@@ -496,18 +497,22 @@ Agent function tools:
 | --- | --- |
 | `list_materials` | Returns the active materials and their sizes |
 | `get_file_info` | Returns the file name and page count of an uploaded file |
+| `offer_choices` | Shows answer buttons so the customer types less |
+| `save_order_details` | Saves and checks each order detail that the customer gives |
 | `calculate_estimate` | Works out the price from the price table. Used for both orders and price checks. |
-| `create_order` | Saves the order after the customer confirms. Sends it to n8n. |
+| `show_order_summary` | Shows the summary card with the "Confirm order" and "Change" buttons |
 | `get_order_status` | Returns the status of an order by order number and phone number |
+
+No tool creates an order. Only the customer's click on "Confirm order" creates it (FR-019). The button calls the backend directly and not through the agent. So a prompt injection in the chat cannot place an order. Any change to a detail removes the old summary card. So an old card cannot be confirmed.
 
 #### 3.9.5 How an order is placed
 
 1. The customer opens the widget and uploads a document.
 2. The backend stores the file and counts its pages.
 3. The agent asks for the missing details one at a time.
-4. The agent calls `calculate_estimate` and shows the summary card.
+4. The agent calls `calculate_estimate`. Then it calls `show_order_summary` to show the summary card.
 5. The customer clicks "Confirm order".
-6. The agent calls `create_order`. The backend saves the order and gives it an order number.
+6. The button calls the backend directly. The backend checks the details again. Then it saves the order and gives it an order number.
 7. The backend sends the order to the n8n webhook.
 8. n8n checks the order with an AI node. Then it records the order as a converted lead in the leads sheet.
 9. n8n emails the printing team and the customer.
