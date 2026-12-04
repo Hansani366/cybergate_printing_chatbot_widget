@@ -1,11 +1,10 @@
 # n8n workflows
 
-The API sends three events to one n8n webhook. Only n8n writes to the leads sheet (NFR-020A). Later a CRM or an order management system replaces the sheet. Then only these workflows change (SRS section 3.9.6).
+The API sends three events to one n8n webhook. Only n8n writes to the leads sheet (NFR-020A). Later a CRM or an order management system replaces the sheet. Then only this workflow changes (SRS section 3.9.6).
 
 | File | What it does |
 | --- | --- |
-| `printing_leads_and_orders.json` | The main workflow. It records leads and orders in the sheet. It checks each order with Gemini and emails the team and the customer. |
-| `printing_error_alert.json` | The error workflow. It emails the Tech Lead when the main workflow fails (FR-044). |
+| `printing_leads_and_orders.json` | The whole workflow in one JSON file (NFR-025). It records leads and orders in the sheet. It checks each order with Gemini and emails the team and the customer. Its Error Trigger branch emails the Tech Lead when a node fails (FR-044). |
 | `sample_events.json` | One sample body for each event. Use them as pinned data to test the nodes. |
 
 ## Events
@@ -32,15 +31,15 @@ A price check and the later order of the same chat have the same Lead ID. So the
    - **Google Sheets OAuth2** for the printing team account.
    - **Gmail OAuth2** for the account that sends the emails.
    - **Google Gemini (PaLM) API** for the AI check. Use a key with a spend limit.
-4. Import `printing_error_alert.json`. Change `techlead@example.lk` to the Tech Lead's address. Pick the Gmail credential. Save it.
-5. Import `printing_leads_and_orders.json`. Then:
+4. Import `printing_leads_and_orders.json`. Then:
    - Open each node with a red warning and pick the credential.
    - In the three Google Sheets nodes put the sheet URL in "Document".
-   - In the workflow settings set "Error workflow" to "Printing chatbot: error alert".
-6. Test each path with pinned data. Pin a body from `sample_events.json` on the webhook node as `{"body": <sample>}`. Run the workflow.
-7. Activate the workflow. Put the production webhook URL in `N8N_WEBHOOK_URL` in `.env`. Restart the API.
+   - In "Email Tech Lead" change `techlead@example.lk` to the Tech Lead's address.
+   - Save the workflow. Then in the workflow settings set "Error workflow" to this same workflow. The Error Trigger branch then sends the failure email.
+5. Test each path with pinned data. Pin a body from `sample_events.json` on the webhook node as `{"body": <sample>}`. Run the workflow.
+6. Activate the workflow. Put the production webhook URL in `N8N_WEBHOOK_URL` in `.env`. Restart the API.
 
-The workflows were written for n8n 1.x node versions. Check every node after the import. A newer n8n may ask to update a node.
+The workflow was written for n8n 1.x node versions. Check every node after the import. A newer n8n may ask to update a node.
 
 ## Send a test event with curl
 

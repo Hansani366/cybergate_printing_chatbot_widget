@@ -7,7 +7,7 @@ OUTBOX_INTERVAL_S seconds. No order is lost because the order is already in
 PostgreSQL.
 
 n8n answers at once ("respond immediately"). So a failed Google Sheets or Gmail
-node does not come back here. The n8n error workflow emails the Tech Lead (FR-044).
+node does not come back here. The Error Trigger branch of the n8n workflow emails the Tech Lead (FR-044).
 """
 
 import asyncio

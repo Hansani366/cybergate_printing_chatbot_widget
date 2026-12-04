@@ -12,7 +12,7 @@ The API sends three events to one n8n webhook. [../n8n/README.md](../n8n/README.
 | `order.created` | The customer confirms an order. | Checks the order with Gemini. Marks the row "Converted". Emails the printing team and the customer. |
 | `order.status_changed` | Staff change the order status. | Updates the row. Emails the customer when the order is Ready. |
 
-A second workflow ([printing_error_alert.json](../n8n/printing_error_alert.json)) emails the Tech Lead when the main workflow fails (FR-044).
+The same workflow has an Error Trigger branch. It emails the Tech Lead when a node fails (FR-044). So the whole workflow is one JSON file ([printing_leads_and_orders.json](../n8n/printing_leads_and_orders.json)).
 
 ## Why n8n and not backend code
 
