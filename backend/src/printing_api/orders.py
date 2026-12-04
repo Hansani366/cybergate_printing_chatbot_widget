@@ -418,7 +418,7 @@ def rule_flags(order: Order) -> list[str]:
         flags.append(f"Very large job: {order.pages * order.copies} printed pages.")
     if order.copies >= 500:
         flags.append(f"Many copies: {order.copies}.")
-    if Decimal(order.estimate_lkr) >= Decimal("100000"):
+    if Decimal(order.estimate_lkr) >= Decimal(100000):
         flags.append(f"High estimate: LKR {pricing.money(Decimal(order.estimate_lkr))}.")
     return flags
 

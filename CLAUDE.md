@@ -71,6 +71,11 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db   # only
 
 The workflow JSON is generated, so keep it valid JSON. `n8n/README.md` explains the import and the sheet columns. If you change `orders.sheet_row()` keys, change the sheet headers too.
 
+## Code checks
+
+- Pre-commit hooks run on every commit: file hygiene, gitleaks (secrets) and `ruff check` (`ruff.toml`) and ESLint for `web/`. Run them all with `uvx pre-commit run --all-files`. Do not skip them with `--no-verify`.
+- Dependabot: `.github/dependabot.yml` for GitHub and `.gitlab/dependabot.yml` with `.gitlab/dependabot-ci.yml` for GitLab (dependabot-gitlab, weekly pipeline schedule with `DEPENDABOT=true`). Keep both config files in step.
+
 ## Deployment
 
 Manual deployment (no CI/CD yet): clone the release tag on the VPS and run `docker compose up -d --build`. Four containers: `db` (postgres:16-alpine) and `api` and `web` (built from this repo) and `nginx`. The `api` image has LibreOffice Writer. Uploads live in the `uploads` volume. Only `nginx` has a host port, on `127.0.0.1:${HTTP_PORT}`. The host Nginx with Certbot adds HTTPS and must use `proxy_buffering off`. `docs/deployment_guide.md` is the step-by-step guide. Keep it in sync when ports, settings or steps change.

@@ -4,7 +4,7 @@ Printing staff: orders and files and status. Admin: also materials and prices
 and staff accounts and the usage report.
 """
 
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from zoneinfo import ZoneInfo
 
@@ -15,7 +15,21 @@ from sqlalchemy.orm import Session
 
 from .. import config, orders, outbox, pricing
 from ..db import get_db
-from ..models import ORDER_STATUSES, ROLES, Extra, File, Material, Message, Order, OrderFile, Price, Staff, UsageCost, aware, utcnow
+from ..models import (
+    ORDER_STATUSES,
+    ROLES,
+    Extra,
+    File,
+    Material,
+    Message,
+    Order,
+    OrderFile,
+    Price,
+    Staff,
+    UsageCost,
+    aware,
+    utcnow,
+)
 from ..security import current_staff, hash_password, require_admin
 from .auth import staff_out
 from .public import send_file
@@ -103,9 +117,9 @@ def list_orders(
     if status:
         stmt = stmt.where(Order.status == status)
     if date_from:
-        stmt = stmt.where(Order.created_at >= datetime.combine(date_from, time.min, tz).astimezone(timezone.utc))
+        stmt = stmt.where(Order.created_at >= datetime.combine(date_from, time.min, tz).astimezone(UTC))
     if date_to:
-        stmt = stmt.where(Order.created_at < datetime.combine(date_to + timedelta(days=1), time.min, tz).astimezone(timezone.utc))
+        stmt = stmt.where(Order.created_at < datetime.combine(date_to + timedelta(days=1), time.min, tz).astimezone(UTC))
     rows = db.scalars(stmt.order_by(Order.id.desc()).limit(500)).all()
     return [order_row(o) for o in rows]
 
@@ -291,7 +305,7 @@ def usage_report(days: int = 30, _admin: Staff = Depends(require_admin), db: Ses
     start = datetime.now(tz).date() - timedelta(days=max(1, min(days, 365)) - 1)
     costs = {u.date: u for u in db.scalars(select(UsageCost).where(UsageCost.date >= start))}
     counts: dict[date, int] = {}
-    for created in db.scalars(select(Order.created_at).where(Order.created_at >= datetime.combine(start, time.min, tz).astimezone(timezone.utc))):
+    for created in db.scalars(select(Order.created_at).where(Order.created_at >= datetime.combine(start, time.min, tz).astimezone(UTC))):
         day = aware(created).astimezone(tz).date()
         counts[day] = counts.get(day, 0) + 1
     rows = []

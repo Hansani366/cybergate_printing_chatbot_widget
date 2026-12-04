@@ -8,7 +8,14 @@ from sqlalchemy.orm import Session
 from .. import config
 from ..db import get_db
 from ..models import Staff
-from ..security import check_password, clear_session_cookie, client_ip, current_staff, limiter, set_session_cookie
+from ..security import (
+    check_password,
+    clear_session_cookie,
+    client_ip,
+    current_staff,
+    limiter,
+    set_session_cookie,
+)
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
