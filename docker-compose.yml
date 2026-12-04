@@ -48,13 +48,15 @@ services:
         max-size: "20m"
         max-file: "5"
 
+  # React web app (Vite). Nginx inside the container serves the built files.
   web:
     build:
       context: .
       dockerfile: web/Dockerfile
-      args:
-        WIDGET_ALLOWED_ORIGINS: ${WIDGET_ALLOWED_ORIGINS:-https://cybergate.lk https://www.cybergate.lk}
     image: printing-web:latest
+    environment:
+      # Sites that may show the widget (/embed) in an iframe. Read when the container starts.
+      WIDGET_ALLOWED_ORIGINS: ${WIDGET_ALLOWED_ORIGINS:-https://cybergate.lk https://www.cybergate.lk}
     container_name: printing-web
     depends_on:
       - api

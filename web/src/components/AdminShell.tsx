@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router";
 import { createContext, useContext, useEffect, useState } from "react";
 import { api, type StaffUser } from "@/lib/api";
 import { adminApi } from "@/lib/admin";
@@ -19,7 +16,7 @@ const LINKS = [
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<StaffUser | null>(null);
-  const path = usePathname();
+  const { pathname: path } = useLocation();
 
   useEffect(() => {
     adminApi<StaffUser>("/api/auth/me").then(setUser).catch(() => undefined);
@@ -28,7 +25,6 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   async function logout() {
     await api("/api/auth/logout", { method: "POST" }).catch(() => undefined);
     // A full page load clears the data held in memory.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign("/admin/login");
   }
 
@@ -44,7 +40,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               {LINKS.filter((l) => !l.admin || user.role === "admin").map((l) => {
                 const active = l.href === "/admin" ? path === "/admin" || path.startsWith("/admin/orders") : path.startsWith(l.href);
                 return (
-                  <Link key={l.href} href={l.href} className={`rounded-lg px-2.5 py-1 ${active ? "bg-white/20" : "hover:bg-white/10"}`}>
+                  <Link key={l.href} to={l.href} className={`rounded-lg px-2.5 py-1 ${active ? "bg-white/20" : "hover:bg-white/10"}`}>
                     {l.label}
                   </Link>
                 );

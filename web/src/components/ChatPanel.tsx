@@ -1,5 +1,3 @@
-"use client";
-
 // The order chat. The widget (/embed) and the full order page (/) both use it (FR-005).
 
 import { useCallback, useEffect, useRef, useState } from "react";

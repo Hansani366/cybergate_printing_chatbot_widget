@@ -1,5 +1,3 @@
-"use client";
-
 // Check an order with the order number and the phone number (FR-047).
 
 import { useState } from "react";

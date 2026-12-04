@@ -1,5 +1,3 @@
-"use client";
-
 // The order form for when the chat is not available (FR-060).
 // It sends the same fields to /api/chat/form-order. The backend uses the same checks
 // and the same n8n workflow as the chat (FR-061). It shows the estimate before the order.

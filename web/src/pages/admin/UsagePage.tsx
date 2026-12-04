@@ -1,5 +1,3 @@
-"use client";
-
 // Orders and LLM cost per day (FR-059 and ISD-015). Admin only.
 
 import { useEffect, useState } from "react";

@@ -1,5 +1,3 @@
-"use client";
-
 // A price calculator on the full order page. It works without the LLM (FR-069).
 
 import { useEffect, useState } from "react";

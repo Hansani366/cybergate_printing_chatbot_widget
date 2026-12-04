@@ -70,7 +70,7 @@ Ask the website team to add this line before `</body>` on the pages that should 
 <script src="https://print.example.lk/widget.js" async></script>
 ```
 
-`data-color="#0f4c75"` on the tag changes the button colour. The website address must be in `WIDGET_ALLOWED_ORIGINS`. Otherwise the browser blocks the chat frame. Rebuild the web image after you change it: `docker compose up -d --build web`.
+`data-color="#0f4c75"` on the tag changes the button colour. The website address must be in `WIDGET_ALLOWED_ORIGINS`. Otherwise the browser blocks the chat frame. The web container reads it when it starts. Restart it after you change it: `docker compose up -d web`.
 
 ## 4. Check after each deployment
 
