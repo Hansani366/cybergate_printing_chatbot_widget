@@ -64,7 +64,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db   # only
 - `components/Cards.tsx` draws the cards. Only the newest agent message has working buttons.
 - `components/FallbackForm.tsx` posts to `/api/chat/form-order`: first without `confirm` for the estimate, then with `confirm: true`.
 - `App.tsx` holds the routes. Admin pages are in `pages/admin/` and share `AdminShell` through a layout route. `lib/admin.ts` sends a 401 to `/admin/login`.
-- Every screen must work at 360px with no side scroll (NFR-001). Colours are CSS variables in `src/globals.css`. They and the grey "Logo" box are placeholders until the Cybergate brand files arrive.
+- Every screen must work at 360px with no side scroll (NFR-001). Colours are CSS variables in `src/globals.css` and are placeholders until the Cybergate brand colours arrive. The logo files are in `public/` (`cybergate-logo.png` full, `cybergate-mark.png` the round G, also the favicon). The `Logo` component in `components/ui.tsx` shows them.
 - The project requirement is React (not Next.js). Do not add server rendering or a Node server. Check the web app with `npm run lint` and `npm run build` (`tsc` then `vite build`).
 
 ### n8n (`n8n/`)
