@@ -47,7 +47,7 @@ LOGIN_TRIES_PER_MINUTE = env_int("LOGIN_TRIES_PER_MINUTE", 10)
 
 # ---------- LLM (Gemini) ----------
 GOOGLE_API_KEY = env("GOOGLE_API_KEY")
-LLM_MODEL = env("LLM_MODEL", "gemini-2.5-flash")
+LLM_MODEL = env("LLM_MODEL", "gemini-3.5-flash-lite")
 # USD for 1 million tokens. Check the Gemini pricing page before a release.
 LLM_PRICE_IN = env_float("LLM_PRICE_IN", 0.30)
 LLM_PRICE_OUT = env_float("LLM_PRICE_OUT", 2.50)

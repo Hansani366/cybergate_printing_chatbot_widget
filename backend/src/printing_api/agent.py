@@ -48,7 +48,7 @@ def get_model() -> BaseChatModel:
             max_output_tokens=config.MAX_OUTPUT_TOKENS,
             timeout=config.LLM_TIMEOUT_S,
             max_retries=1,
-            thinking_budget=0,  # no thinking tokens: faster first words (NFR-005) and lower cost
+            thinking_level="minimal",  # least thinking: faster first words (NFR-005) and lower cost. Gemini 3 models refuse thinking_budget=0
         )
     return _model
 
