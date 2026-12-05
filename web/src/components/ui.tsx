@@ -42,15 +42,20 @@ export function Lkr({ value }: { value: string }) {
   return <span className="tabular-nums">LKR {Number(value).toLocaleString("en-LK", { minimumFractionDigits: 2 })}</span>;
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
-  // A placeholder until the Cybergate team sends the real logo file.
+// The Cybergate logo. "full" is the word mark with the tagline. "mark" is the round G
+// for small spaces. On a dark header (light) the logo sits on a white box so it stays clear.
+export function Logo({ light = false, variant = "full" }: { light?: boolean; variant?: "full" | "mark" }) {
+  const box = light ? "rounded-md bg-white p-1 shadow-sm" : "";
+  if (variant === "mark") {
+    return (
+      <span className={`inline-flex shrink-0 ${box}`}>
+        <img src="/cybergate-mark.png" alt="Cybergate" width={28} height={28} className="h-7 w-7" />
+      </span>
+    );
+  }
   return (
-    <span
-      className={`inline-flex h-8 w-14 items-center justify-center rounded-md text-[10px] font-semibold uppercase tracking-wide ${
-        light ? "bg-white/20 text-white" : "bg-gray-200 text-gray-500"
-      }`}
-    >
-      Logo
+    <span className={`inline-flex shrink-0 ${box} ${light ? "px-1.5" : ""}`}>
+      <img src="/cybergate-logo.png" alt="Cybergate" width={93} height={36} className="h-9 w-auto" />
     </span>
   );
 }

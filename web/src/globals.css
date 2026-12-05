@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Placeholder brand colours. Replace them with the Cybergate brand colours
-   (UI/UX design notes in SRS section 3.9.2). The logo is a grey placeholder too. */
+   (UI/UX design notes in SRS section 3.9.2). */
 :root {
   --brand: #0f4c75;
   --brand-dark: #0a3654;

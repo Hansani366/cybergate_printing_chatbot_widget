@@ -14,7 +14,7 @@ export default function EmbedPage() {
       <ChatPanel
         header={
           <header className="flex items-center gap-3 bg-brand px-3 py-2.5 text-white">
-            <Logo light />
+            <Logo light variant="mark" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">Cybergate Printing</p>
               <p className="text-[11px] opacity-80">AI assistant. Orders and prices.</p>
