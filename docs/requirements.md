@@ -170,7 +170,7 @@ The system has no special hardware. Customers need a laptop or a smartphone with
 
 | Interface | Use |
 | --- | --- |
-| LLM API (Gemini Flash is proposed) | Writes the chat replies. Calls the function tools. |
+| LLM API (Gemini Flash-Lite is proposed) | Writes the chat replies. Calls the function tools. |
 | PostgreSQL | Stores chats and orders and the price table |
 | File storage on the server | Stores uploaded documents |
 | n8n | Runs the order recording workflow |
@@ -485,7 +485,7 @@ The team will confirm the final stack in the system design stage. This is the fi
 | Order page and admin pages | React with Vite | The team used it for the SLT web app |
 | Backend API | Python with FastAPI | Good LLM and file libraries |
 | Agent logic | LangGraph with function tools | Clear steps and a saved order state |
-| LLM | Gemini Flash | Good tool calling at a low price |
+| LLM | Gemini Flash-Lite | Good tool calling at a low price |
 | Page count | pypdf for PDF and LibreOffice for DOCX to PDF | Free and runs on our server |
 | Database | PostgreSQL | Stores chats and orders and prices |
 | Order workflow | n8n (Webhook and AI and Google Sheets and Gmail nodes) | The team already runs an n8n server |
@@ -820,7 +820,7 @@ The project follows the seven SDLC stages. Weeks 16-18 have no weekday public ho
 | R-04 | n8n is down | The team does not see the order | Save the order in PostgreSQL first (FR-039). Retry the webhook (FR-045). |
 | R-05 | A customer uploads a harmful file | Server or staff computers get infected | Check the real file type (NFR-016). Keep files private (NFR-014). |
 | R-06 | The LLM API fails | Customers cannot order | Show the fallback form (FR-060). |
-| R-07 | LLM cost grows | Monthly cost goes over budget | Use Gemini Flash. Keep replies short (NFR-003). Track cost each day (FR-059). |
+| R-07 | LLM cost grows | Monthly cost goes over budget | Use Gemini Flash-Lite. Keep replies short (NFR-003). Track cost each day (FR-059). |
 | R-08 | The order volume outgrows Google Sheets | Staff overwrite rows and lose track of orders | Keep PostgreSQL as the main store. Plan the move to a CRM or an order management system (section 3.9.6). |
 | R-09 | Customers do not want to share contact details for a price check | Fewer leads to follow up | Make contact details optional (FR-077). Explain why the agent asks (FR-078). |
 
