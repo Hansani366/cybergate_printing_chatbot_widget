@@ -1,5 +1,5 @@
 # FastAPI backend and the chat AI agent. Build context: the repo root.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # LibreOffice Writer (no GUI) converts DOCX to PDF to count the pages (FR-030).
 # Fonts help the page count match Word. The apt cache is cleaned to keep the image small.
