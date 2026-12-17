@@ -1,6 +1,6 @@
 # React web app (Vite). Build context: the repo root.
 # Stage 1 builds the static files. Stage 2 serves them with Nginx.
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
