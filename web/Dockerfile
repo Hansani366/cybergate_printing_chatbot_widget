@@ -7,7 +7,7 @@ RUN npm ci
 COPY web/ ./
 RUN npm run build
 
-FROM nginx:1.29-alpine
+FROM nginx:1.31-alpine
 # The Nginx image fills ${WIDGET_ALLOWED_ORIGINS} into the template when the container starts.
 # Only variables that exist in the environment are filled. So $uri and other Nginx variables stay.
 COPY web/nginx.conf.template /etc/nginx/templates/default.conf.template
